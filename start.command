@@ -8,6 +8,15 @@ if [ ! -f .env ]; then
   echo "Создан файл .env. Задайте STAFF_PASSWORD и DEMO_PASSWORD или пароли будут сгенерированы."
   FIRST=1
 fi
+# Если PostgreSQL установлен через Homebrew, но не запущен (например, после перезагрузки), запускаем его.
+if command -v pg_isready >/dev/null 2>&1 && ! pg_isready -q; then
+  if command -v brew >/dev/null 2>&1; then
+    for d in "$(brew --prefix)"/var/postgresql@*; do
+      [ -d "$d" ] && LC_ALL=en_US.UTF-8 pg_ctl -D "$d" -l "$d/server.log" start && break
+    done
+    sleep 2
+  fi
+fi
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt
 .venv/bin/python manage.py migrate
