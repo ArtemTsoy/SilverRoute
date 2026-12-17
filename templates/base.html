@@ -14,8 +14,10 @@
       <a href="{% url 'catalog' %}">Занятия</a>
       <a href="{% url 'showcase' %}">Витрина</a>
       {% if user.is_authenticated %}
+        {% if user.participant %}
         <a href="{% url 'my_enrollments' %}">Мои записи</a>
         <a href="{% url 'profile' %}">Профиль</a>
+        {% endif %}
         {% if user.is_staff %}<a href="{% url 'admin:index' %}">Сотруднику</a>{% endif %}
         <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="link">Выйти</button></form>
       {% else %}
