@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Серебряный Маршрут{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="top">
+    <a class="logo" href="{% url 'catalog' %}">Серебряный Маршрут</a>
+    <nav aria-label="Основное меню">
+      <a href="{% url 'catalog' %}">Занятия</a>
+      <a href="{% url 'showcase' %}">Витрина</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'my_enrollments' %}">Мои записи</a>
+        <a href="{% url 'profile' %}">Профиль</a>
+        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Сотруднику</a>{% endif %}
+        <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="link">Выйти</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    {% for m in messages %}<p class="msg {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

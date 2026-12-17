@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load rub %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+<ul>{% for i in items %}<li>{% if i.url %}<a href="{{ i.url }}">{{ i.name }}</a>{% else %}{{ i.name }}{% endif %} — {{ i.price|rub }} руб. ({{ i.seller }})</li>{% empty %}<li>Корзина пуста.</li>{% endfor %}</ul>
+<p>Итого: <strong>{{ total|rub }} руб.</strong></p>
+<p class="muted">Ссылка действует до {{ expires_at|date:"d.m.Y H:i" }}.</p>
+{% endblock %}

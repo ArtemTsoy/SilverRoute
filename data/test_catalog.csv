@@ -1,0 +1,13 @@
+code;seller;category;name;characteristics;price;in_stock;discount_percent;discount_condition;discount_min_age;discount_confirmed;url;height_min;height_max;shock_absorbing;shoe_size;non_slip;insole;light;has_button
+1;test-sbp;poles;Палки для скандинавской ходьбы П1;Рост 150–165 см, амортизация;900;1;0;;;0;https://test-sbp.example/products/1;150;165;1;;;;;
+2;test-sbp;poles;Палки для скандинавской ходьбы П2;Рост 165–180 см, амортизация;1200;1;0;;;0;https://test-sbp.example/products/2;165;180;1;;;;;
+3;shop-b;poles;Палки для скандинавской ходьбы П3;Рост 165–180 см, без амортизации;1000;1;0;;;0;https://shop-b.example/products/3;165;180;0;;;;;
+10;test-sbp;shoes;Кроссовки для ходьбы;Размер 41, нескользящая подошва, анатомическая стелька;2400;1;0;;;0;https://test-sbp.example/products/10;;;;41;1;анатомическая;;
+11;shop-b;shoes;Кеды городские;Размер 41, обычная подошва, анатомическая стелька;2000;1;0;;;0;https://shop-b.example/products/11;;;;41;0;анатомическая;;
+12;test-sbp;shoes;Кроссовки для ходьбы;Размер 42, нескользящая подошва, анатомическая стелька;2200;1;0;;;0;https://test-sbp.example/products/12;;;;42;1;анатомическая;;
+13;shop-b;shoes;Ботинки прогулочные;Размер 41, нескользящая подошва, плоская стелька;2300;1;0;;;0;https://shop-b.example/products/13;;;;41;1;плоская;;
+20;shop-b;thermos;Термос лёгкий с кнопкой 0,35 л;Вес 250 г, открывается кнопкой;600;1;0;;;0;https://shop-b.example/products/20;;;;;;;1;1
+21;test-sbp;thermos;Термос стальной 0,5 л;Вес 450 г, винтовая крышка;500;1;0;;;0;https://test-sbp.example/products/21;;;;;;;0;0
+30;test-sbp;gloves;Перчатки тёплые;Флис, нескользящие ладони;700;1;10;Скидка 10% пенсионерам от 60 лет;60;1;https://test-sbp.example/products/30;;;;;;;;
+40;test-sbp;swim_cap;Шапочка для бассейна;Силикон;350;1;0;;;0;https://test-sbp.example/products/40;;;;;;;;
+41;shop-b;pool_slippers;Тапочки для бассейна;Нескользящая подошва;450;1;0;;;0;https://shop-b.example/products/41;;;;;1;;;

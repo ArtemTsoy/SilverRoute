@@ -1,0 +1,19 @@
+{% load rub %}
+<article class="card line{% if ln.owned %} owned{% endif %}">
+  <h3>{{ ln.category.name }}{% if ln.owned %} — уже есть{% endif %}</h3>
+  {% if ln.product %}
+    <p><strong>{{ ln.product.name }}</strong> — {{ ln.price|rub }} руб. ({{ ln.product.seller.name }}){% if ln.price != ln.product.price %}, без скидки {{ ln.product.price|rub }} руб.{% endif %}</p>
+    <p class="muted">{{ ln.product.characteristics }}. Предложение обновлено {{ ln.product.updated_at|date:"d.m.Y H:i" }}{% if ln.product.price_stale %} — <span class="over">цена устарела, продавец недоступен</span>{% endif %}</p>
+  {% else %}
+    <p class="over">{{ ln.note }}</p>
+  {% endif %}
+  <ul>{% for e in ln.explanations %}<li>{{ e }}</li>{% endfor %}</ul>
+  <form method="post" class="inline">{% csrf_token %}<input type="hidden" name="category" value="{{ ln.category.code }}">
+    {% if ln.owned %}<button name="action" value="not_owned" class="secondary">Снять пометку «Уже есть»</button>
+    {% else %}<button name="action" value="owned" class="secondary">Уже есть</button>{% endif %}
+    {% if not ln.required and not ln.owned %}
+      {% if ln.wanted %}<button name="action" value="remove" class="secondary">Убрать из корзины</button>
+      {% else %}<button name="action" value="add">Добавить в корзину</button>{% endif %}
+    {% endif %}
+  </form>
+</article>

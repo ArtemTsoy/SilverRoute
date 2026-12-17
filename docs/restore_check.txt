@@ -1,0 +1,11 @@
+backups/silverroute_2026-12-17_175440.dump: OK
+NOTICE:  database "silverroute_restore" does not exist, skipping
+Время восстановления: 0 с (предел 2 ч)
+Восстановленная база silverroute_restore:
+записи|1|7b4e15c2171fc3cfd42598c7e1930dd1
+группы|4|cae264cc010593c8d840e07541c2a855
+участники|1|a3122dc026db8ca2ef1fda7791f0931a
+Исходная база silverroute (сравнивать, если после копирования изменений не было):
+записи|1|7b4e15c2171fc3cfd42598c7e1930dd1
+группы|4|cae264cc010593c8d840e07541c2a855
+участники|1|a3122dc026db8ca2ef1fda7791f0931a

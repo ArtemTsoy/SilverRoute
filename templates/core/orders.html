@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load rub %}
+{% block title %}Оплата через СБП{% endblock %}
+{% block content %}
+<h1>Заказы у продавцов</h1>
+<p>Для каждого продавца сформирован отдельный заказ. Оплату подтверждает покупатель на странице продавца.</p>
+{% for o in orders %}
+  <article class="card">
+    <h2>{{ o.seller.name }} — заказ № {{ o.pk }}, {{ o.total|rub }} руб.</h2>
+    <ul>{% for l in o.lines.all %}<li>{{ l.product.name }} — {{ l.price|rub }} руб.</li>{% endfor %}</ul>
+    {% if o.checkout_link %}
+      <a class="button" href="{{ o.checkout_link }}">Перейти к оплате через СБП</a>
+    {% else %}
+      <p>Продавец не поддерживает переход к оплате. Карточки товаров:</p>
+      <ul>{% for l in o.lines.all %}<li><a href="{{ l.product.url }}">{{ l.product.name }}</a></li>{% endfor %}</ul>
+    {% endif %}
+  </article>
+{% endfor %}
+<a class="button secondary" href="{% url 'checklist' enrollment.pk %}">Вернуться к списку</a>
+{% endblock %}

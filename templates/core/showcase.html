@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load rub %}
+{% block title %}Витрина{% endblock %}
+{% block content %}
+<h1>Витрина</h1>
+<form method="get" class="filters"><p><label for="cat">Категория</label>
+<select name="category" id="cat"><option value="">Все</option>{% for c in categories %}<option value="{{ c.code }}"{% if c.code == category %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></p>
+<button>Показать</button></form>
+{% for p in page %}
+  <article class="card">
+    <h2>{{ p.name }}</h2>
+    <p>{{ p.characteristics }}</p>
+    <p>Продавец: {{ p.seller.name }}. Цена: <strong>{{ p.price|rub }} руб.</strong>{% if p.discount_percent %} Льготная скидка {{ p.discount_percent }}%: {{ p.discount_condition }}{% if not p.discount_confirmed %} (не подтверждена){% endif %}.{% endif %}</p>
+    <p class="muted">Обновлено {{ p.updated_at|date:"d.m.Y H:i" }}{% if p.price_stale %} — <span class="over">цена устарела</span>{% endif %}</p>
+  </article>
+{% endfor %}
+<nav aria-label="Страницы">{% if page.has_previous %}<a class="button secondary" href="?category={{ category|default:'' }}&page={{ page.previous_page_number }}">Назад</a>{% endif %} Страница {{ page.number }} из {{ page.paginator.num_pages }} {% if page.has_next %}<a class="button secondary" href="?category={{ category|default:'' }}&page={{ page.next_page_number }}">Далее</a>{% endif %}</nav>
+{% endblock %}

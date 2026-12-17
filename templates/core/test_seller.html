@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load rub %}
+{% block title %}Тестовая оплата — {{ order.seller.name }}{% endblock %}
+{% block content %}
+<h1>{{ order.seller.name }}: тестовая оплата через СБП</h1>
+<p class="warn">Тестовая страница продавца. Средства не списываются.</p>
+<h2>Заказ № {{ order.pk }}</h2>
+<ul>{% for l in order.lines.all %}<li>{{ l.product.code }}. {{ l.product.name }} — {{ l.price|rub }} руб.</li>{% endfor %}</ul>
+<p>Итого: <strong>{{ order.total|rub }} руб.</strong> Состояние: {{ order.get_status_display }}</p>
+{% if order.status == "created" %}
+<form method="post">{% csrf_token %}
+  <button name="action" value="pay">Подтвердить оплату</button>
+  <button name="action" value="cancel" class="secondary">Отменить</button>
+</form>
+{% endif %}
+{% endblock %}

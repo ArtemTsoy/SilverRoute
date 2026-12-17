@@ -1,0 +1,37 @@
+/* Основной шрифт — от 18 пикселей, высота кнопок — от 44 пикселей (ТЗ, п. 4.8).
+   Экран клиента — от 360 пикселей в ширину (ТЗ, п. 4.4). */
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; line-height: 1.5; color: #1a1a1a; background: #f6f6f4; min-width: 360px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px; z-index: 10; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding: 12px 16px; background: #34495e; }
+.top a, .top .link { color: #fff; font-size: 1rem; }
+.logo { font-weight: bold; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+main { max-width: 900px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1.1rem; margin: 0 0 4px; }
+a { color: #1f4e8c; }
+button, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 8px 18px; font-size: 1rem; border: 2px solid #1f4e8c; border-radius: 6px; background: #1f4e8c; color: #fff; cursor: pointer; text-decoration: none; margin: 4px 4px 4px 0; }
+button.secondary, .button.secondary { background: #fff; color: #1f4e8c; }
+button.link { background: none; border: none; text-decoration: underline; padding: 0 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, main:focus-visible { outline: 3px solid #e67e22; outline-offset: 2px; }
+input, select { font-size: 1rem; min-height: 44px; padding: 6px 8px; max-width: 100%; }
+input[type=checkbox] { min-height: auto; width: 22px; height: 22px; }
+label { display: block; font-weight: bold; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 16px; align-items: end; background: #fff; padding: 12px; border-radius: 8px; }
+.filters p { margin: 6px 0; }
+.card { background: #fff; border-radius: 8px; padding: 12px 16px; margin: 12px 0; border: 1px solid #ddd; }
+.card h2 { margin: 0 0 6px; }
+.card p { margin: 4px 0; }
+.line.owned { opacity: .75; border-style: dashed; }
+.props dt { font-weight: bold; } .props dd { margin: 0 0 8px; }
+.warn { background: #fff4e0; border: 2px solid #e67e22; padding: 8px 12px; border-radius: 6px; }
+.msg { background: #e8f4ea; border: 2px solid #2e7d32; padding: 8px 12px; border-radius: 6px; }
+.msg.error { background: #fdecea; border-color: #c62828; }
+.over { color: #b71c1c; font-weight: bold; }
+.muted { color: #555; }
+.totals { background: #fff; border: 2px solid #34495e; border-radius: 8px; padding: 12px 16px; margin-top: 20px; }
+.share { width: 100%; max-width: 520px; }
+.inline { display: inline; }
+ul.errorlist { color: #b71c1c; padding-left: 18px; }
