@@ -1,8 +1,3 @@
-"""Запись в группу и отмена записи.
-
-Запись и уменьшение числа мест выполняются в одной транзакции; при сбое
-операция отменяется целиком (ТЗ, п. 4.2).
-"""
 from django.db import transaction
 from django.utils import timezone
 
@@ -23,7 +18,6 @@ class AlreadyEnrolled(EnrollmentError):
 
 def enroll(participant, group_id):
     with transaction.atomic():
-        # Блокировка строки группы: одновременные записи выполняются по очереди
         group = Group.objects.select_for_update().get(pk=group_id)
         if Enrollment.objects.filter(participant=participant, group=group,
                                      status=Enrollment.ACTIVE).exists():
@@ -37,7 +31,6 @@ def enroll(participant, group_id):
 
 
 def cancel(enrollment_id, participant):
-    """Отмена записи: место возвращается в группу."""
     with transaction.atomic():
         enrollment = Enrollment.objects.select_for_update().get(pk=enrollment_id, participant=participant)
         if enrollment.status != Enrollment.ACTIVE:

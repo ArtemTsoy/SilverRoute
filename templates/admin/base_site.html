@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+<style>
+  html[data-theme="light"], :root {
+    --primary: #1c5a61; --secondary: #1c5a61; --accent: #ffffff; --primary-fg: #fff;
+    --header-color: #e3eeed; --header-branding-color: #ffffff; --header-bg: #1c5a61; --header-link-color: #ffffff;
+    --breadcrumbs-bg: #123f45; --breadcrumbs-fg: #c9dcda; --breadcrumbs-link-fg: #ffffff;
+    --link-fg: #1c5a61; --link-hover-color: #123f45; --link-selected-fg: #123f45;
+    --button-bg: #1c5a61; --button-hover-bg: #123f45; --default-button-bg: #123f45; --default-button-hover-bg: #1c5a61;
+    --selected-row: #e3eeed; --object-tools-bg: #1c5a61; --object-tools-hover-bg: #123f45; --darkened-bg: #f4f2ed;
+    --font-family-primary: "PT Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  #site-name { display: flex; align-items: center; gap: 12px; }
+  #site-name a { font-family: "PT Serif", Georgia, serif; font-weight: 700; }
+  #site-name img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); }
+  .module h2, .module caption, .inline-group h2 { background: #1c5a61; }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name"><img src="{% static 'img/logo.svg' %}" alt=""><a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a></div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

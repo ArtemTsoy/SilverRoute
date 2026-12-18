@@ -2,5 +2,7 @@
 {% block title %}Импорт каталога{% endblock %}
 {% block content %}
 <h1>Импорт каталога продавца</h1>
-<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Загрузить</button></form>
+<div class="form-card">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Загрузить</button></form>
+</div>
 {% endblock %}

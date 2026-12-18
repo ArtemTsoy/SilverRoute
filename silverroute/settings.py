@@ -1,9 +1,3 @@
-"""Настройки веб-сервиса «Серебряный Маршрут» (SilverRoute).
-
-Секреты и параметры подключения читаются из файла .env (шаблон — .env.example)
-или из переменных окружения. Пароли в исходный код и архив поставки не входят
-(ТЗ, п. 4.6).
-"""
 import os
 from pathlib import Path
 
@@ -12,7 +6,6 @@ VERSION = "1.0"
 
 
 def _load_env(path):
-    """Читает пары КЛЮЧ=значение из файла .env в переменные окружения."""
     if not path.exists():
         return
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -73,7 +66,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "silverroute.wsgi.application"
 
-# База данных — PostgreSQL (ТЗ, п. 4.5)
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -104,11 +96,8 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "catalog"
 LOGOUT_REDIRECT_URL = "catalog"
 
-# Срок действия ссылки «Поделиться корзиной» — 24 часа (ТЗ, п. 4.1)
 SHARE_LINK_HOURS = 24
 
-# Обмен данными по HTTPS (ТЗ, п. 4.5): в рабочем режиме включаются защищённые куки
-# и перенаправление на HTTPS. На учебном стенде с DEBUG=1 они отключены.
 if not DEBUG:
     SECURE_SSL_REDIRECT = env("SECURE_SSL_REDIRECT", "1") == "1"
     SESSION_COOKIE_SECURE = SECURE_SSL_REDIRECT

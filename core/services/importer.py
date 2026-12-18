@@ -1,12 +1,3 @@
-"""Импорт каталога продавца из CSV в кодировке UTF-8 (ТЗ, п. 4.5).
-
-Столбцы файла:
-code;seller;category;name;characteristics;price;in_stock;discount_percent;
-discount_condition;discount_min_age;discount_confirmed;url;height_min;height_max;
-shock_absorbing;shoe_size;non_slip;insole;light;has_button
-
-Пустое значение признака означает «неизвестно».
-"""
 import csv
 import io
 from decimal import Decimal, InvalidOperation
@@ -49,7 +40,6 @@ def _int(value, field, line, low=None, high=None):
 
 
 def import_csv(data):
-    """Загружает каталог. data — байты или текст в UTF-8. Возвращает число строк."""
     if isinstance(data, bytes):
         try:
             data = data.decode("utf-8-sig")

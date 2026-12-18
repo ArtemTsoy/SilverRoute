@@ -1,6 +1,4 @@
 #!/bin/sh
-# Запуск SilverRoute на macOS/Linux двойным щелчком (или: sh start.command).
-# Нужны Python 3.12 и запущенный PostgreSQL (см. README.md).
 cd "$(dirname "$0")"
 if [ ! -f .env ]; then
   cp .env.example .env
@@ -8,7 +6,6 @@ if [ ! -f .env ]; then
   echo "Создан файл .env. Задайте STAFF_PASSWORD и DEMO_PASSWORD или пароли будут сгенерированы."
   FIRST=1
 fi
-# Если PostgreSQL установлен через Homebrew, но не запущен (например, после перезагрузки), запускаем его.
 if command -v pg_isready >/dev/null 2>&1 && ! pg_isready -q; then
   if command -v brew >/dev/null 2>&1; then
     for d in "$(brew --prefix)"/var/postgresql@*; do

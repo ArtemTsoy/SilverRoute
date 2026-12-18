@@ -1,8 +1,3 @@
-"""Заполняет учебный стенд: справочники, правила приложения А, группы и пример А.2.
-
-Пароли учётных записей берутся из переменных DEMO_PASSWORD и STAFF_PASSWORD
-(файл .env). В исходный код и архив пароли не входят.
-"""
 import os
 import secrets
 from datetime import date, time
@@ -124,7 +119,6 @@ class Command(BaseCommand):
         staff.set_password(_password("STAFF_PASSWORD", self.stdout))
         staff.save()
 
-        # Пример А.2: участнику 68 лет, рост 170 см, размер обуви 41, бюджет 4 000 руб.
         user, _ = User.objects.get_or_create(username="uchastnik")
         user.set_password(_password("DEMO_PASSWORD", self.stdout))
         user.save()

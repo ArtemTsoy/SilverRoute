@@ -2,14 +2,18 @@
 {% block title %}Мои записи{% endblock %}
 {% block content %}
 <h1>Мои записи</h1>
+<div class="cards">
 {% for e in enrollments %}
   <article class="card">
     <h2>{{ e.group.title }}</h2>
-    <p>{{ e.group.date|date:"d.m.Y" }}, {{ e.group.time|time:"H:i" }}. Состояние: {{ e.get_status_display }}</p>
+    <p class="meta__row meta__time">{{ e.group.date|date:"d.m.Y" }}, {{ e.group.time|time:"H:i" }}. Состояние: {{ e.get_status_display }}</p>
     {% if e.status == "active" %}
+    <div class="actions">
       <a class="button" href="{% url 'checklist' e.pk %}">Список вещей</a>
       <form method="post" action="{% url 'enrollment_cancel' e.pk %}" class="inline">{% csrf_token %}<button class="secondary">Отменить запись</button></form>
+    </div>
     {% endif %}
   </article>
-{% empty %}<p>Записей пока нет.</p>{% endfor %}
+{% empty %}<p class="empty">Записей пока нет.</p>{% endfor %}
+</div>
 {% endblock %}

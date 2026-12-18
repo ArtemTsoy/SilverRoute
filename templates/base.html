@@ -3,29 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c5a61">
   <title>{% block title %}Серебряный Маршрут{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержимому</a>
+  {% with u=request.resolver_match.url_name %}
   <header class="top">
-    <a class="logo" href="{% url 'catalog' %}">Серебряный Маршрут</a>
-    <nav aria-label="Основное меню">
-      <a href="{% url 'catalog' %}">Занятия</a>
-      <a href="{% url 'showcase' %}">Витрина</a>
-      {% if user.is_authenticated %}
-        {% if user.participant %}
-        <a href="{% url 'my_enrollments' %}">Мои записи</a>
-        <a href="{% url 'profile' %}">Профиль</a>
+    <div class="top__inner">
+      <a class="logo" href="{% url 'catalog' %}"><img class="logo__mark" src="{% static 'img/logo.svg' %}" alt="" width="40" height="40">Серебряный Маршрут</a>
+      <nav aria-label="Основное меню">
+        <a href="{% url 'catalog' %}"{% if u == 'catalog' or u == 'group_detail' or u == 'enroll_confirm' %} aria-current="page"{% endif %}>Занятия</a>
+        <a href="{% url 'showcase' %}"{% if u == 'showcase' %} aria-current="page"{% endif %}>Витрина</a>
+        {% if user.is_authenticated %}
+          {% if user.participant %}
+          <a href="{% url 'my_enrollments' %}"{% if u == 'my_enrollments' or u == 'checklist' or u == 'orders' %} aria-current="page"{% endif %}>Мои записи</a>
+          <a href="{% url 'profile' %}"{% if u == 'profile' %} aria-current="page"{% endif %}>Профиль</a>
+          {% endif %}
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">Сотруднику</a>{% endif %}
+          <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="link">Выйти</button></form>
+        {% else %}
+          <a href="{% url 'login' %}"{% if u == 'login' %} aria-current="page"{% endif %}>Войти</a>
+          <a href="{% url 'register' %}"{% if u == 'register' %} aria-current="page"{% endif %}>Регистрация</a>
         {% endif %}
-        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Сотруднику</a>{% endif %}
-        <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="link">Выйти</button></form>
-      {% else %}
-        <a href="{% url 'login' %}">Войти</a>
-        <a href="{% url 'register' %}">Регистрация</a>
-      {% endif %}
-    </nav>
+      </nav>
+    </div>
   </header>
+  {% endwith %}
   <main id="main" tabindex="-1">
     {% for m in messages %}<p class="msg {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
     {% block content %}{% endblock %}

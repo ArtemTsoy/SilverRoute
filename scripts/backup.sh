@@ -1,7 +1,4 @@
 #!/bin/sh
-# Ежедневная резервная копия базы SilverRoute (ТЗ, п. 4.2).
-# Запуск по расписанию (cron), например каждый день в 03:00:
-#   0 3 * * * /path/to/SilverRoute/scripts/backup.sh
 set -e
 cd "$(dirname "$0")/.."
 [ -f .env ] && . ./.env

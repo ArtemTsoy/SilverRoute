@@ -2,14 +2,16 @@
 {% load rub %}
 {% block title %}{{ group.title }}{% endblock %}
 {% block content %}
-<h1>{{ group.title }}</h1>
-<dl class="props">
-  <dt>Адрес</dt><dd>{{ group.district }}, {{ group.address }}</dd>
-  <dt>Время</dt><dd>{{ group.get_weekday_display }}, {{ group.date|date:"d.m.Y" }}, {{ group.time|time:"H:i" }}</dd>
-  <dt>Возрастные условия</dt><dd>{{ group.age_min }}–{{ group.age_max }} лет</dd>
-  <dt>Стоимость</dt><dd>{% if group.is_free %}Бесплатно{% else %}{{ group.cost|rub }} руб.{% endif %}</dd>
-  <dt>Льготы</dt><dd>{{ group.benefits|default:"—" }}</dd>
-  <dt>Свободных мест</dt><dd>{{ group.seats_free }} из {{ group.seats_total }}</dd>
-</dl>
-<a class="button" href="{% url 'enroll_confirm' group.pk %}">Записаться</a>
+<div class="detail">
+  <h1>{{ group.title }}</h1>
+  <dl class="props">
+    <dt>Адрес</dt><dd>{{ group.district }}, {{ group.address }}</dd>
+    <dt>Время</dt><dd>{{ group.get_weekday_display }}, {{ group.date|date:"d.m.Y" }}, {{ group.time|time:"H:i" }}</dd>
+    <dt>Возрастные условия</dt><dd>{{ group.age_min }}–{{ group.age_max }} лет</dd>
+    <dt>Стоимость</dt><dd>{% if group.is_free %}Бесплатно{% else %}{{ group.cost|rub }} руб.{% endif %}</dd>
+    <dt>Льготы</dt><dd>{{ group.benefits|default:"—" }}</dd>
+    <dt>Свободных мест</dt><dd>{{ group.seats_free }} из {{ group.seats_total }}</dd>
+  </dl>
+  <a class="button" href="{% url 'enroll_confirm' group.pk %}">Записаться</a>
+</div>
 {% endblock %}

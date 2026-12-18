@@ -7,7 +7,6 @@ register = template.Library()
 
 @register.filter
 def rub(value):
-    """Сумма в рублях: 3600 → «3 600», 630.5 → «630,50»."""
     if value is None or value == "":
         return ""
     value = Decimal(value)

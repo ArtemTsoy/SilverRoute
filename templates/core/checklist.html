@@ -3,18 +3,21 @@
 {% block title %}Список вещей — {{ r.group.title }}{% endblock %}
 {% block content %}
 <h1>Список вещей: {{ r.group.title }}</h1>
-<p>Дата занятия: {{ r.group.date|date:"d.m.Y" }}, сезон: {{ r.season }}. <a href="{% url 'profile' %}">Изменить параметры профиля</a> · <a href="{% url 'checklist' enrollment.pk %}">Пересчитать</a></p>
+<p class="lead">Дата занятия: {{ r.group.date|date:"d.m.Y" }}, сезон: {{ r.season }}. <a href="{% url 'profile' %}">Изменить параметры профиля</a> · <a href="{% url 'checklist' enrollment.pk %}">Пересчитать</a></p>
 {% for w in r.warnings %}
   <div class="warn" role="alert"><p>{{ w.text }}</p>{% for o in w.groups %}<p><a href="{% url 'group_detail' o.pk %}">{{ o.title }}</a></p>{% endfor %}</div>
 {% endfor %}
 
+<div class="checklist-layout">
+<div class="main-col">
 <h2>Обязательные вещи</h2>
-{% for ln in r.required_lines %}{% include "core/_line.html" %}{% empty %}<p>Обязательных вещей нет.</p>{% endfor %}
+{% for ln in r.required_lines %}{% include "core/_line.html" %}{% empty %}<p class="empty">Обязательных вещей нет.</p>{% endfor %}
 
 {% if r.optional_lines %}
 <h2>Дополнительно</h2>
 {% for ln in r.optional_lines %}{% include "core/_line.html" %}{% endfor %}
 {% endif %}
+</div>
 
 <section class="totals" aria-live="polite">
   <h2>Корзина</h2>
@@ -24,14 +27,17 @@
     {% if r.budget_diff >= 0 %}Остаток — {{ r.budget_diff|rub }} руб.{% else %}<span class="over">Превышение бюджета на {{ r.budget_over|rub }} руб.</span>{% endif %}</p>
   {% endif %}
   {% if r.optional_total %}
-    <p>С дополнительными вещами сумма составила бы {{ r.total_with_optional|rub }} руб.{% if r.optional_over %}, что на {{ r.optional_over|rub }} руб. выше бюджета{% endif %}.</p>
+    <p class="muted">С дополнительными вещами сумма составила бы {{ r.total_with_optional|rub }} руб.{% if r.optional_over %}, что на {{ r.optional_over|rub }} руб. выше бюджета{% endif %}.</p>
   {% endif %}
-  <p>Итого в корзине: <strong>{{ r.cart_total|rub }} руб.</strong></p>
-  <form method="post" action="{% url 'buy_sbp' enrollment.pk %}" class="inline">{% csrf_token %}<button>Купить через СБП</button></form>
-  <form method="post" action="{% url 'share_create' enrollment.pk %}" class="inline">{% csrf_token %}<button class="secondary">Поделиться корзиной</button></form>
+  <p class="grand">Итого в корзине: <strong>{{ r.cart_total|rub }} руб.</strong></p>
+  <div class="actions">
+    <form method="post" action="{% url 'buy_sbp' enrollment.pk %}">{% csrf_token %}<button>Купить через СБП</button></form>
+    <form method="post" action="{% url 'share_create' enrollment.pk %}">{% csrf_token %}<button class="secondary">Поделиться корзиной</button></form>
+  </div>
   {% for s in share_links %}
-    <p>Ссылка (до {{ s.expires_at|date:"d.m.Y H:i" }}): <input class="share" readonly value="{{ request.scheme }}://{{ request.get_host }}{% url 'shared_cart' s.token %}" aria-label="Ссылка на корзину"> <button type="button" class="secondary copy">Копировать</button></p>
+    <p class="share-row"><span>Ссылка (до {{ s.expires_at|date:"d.m.Y H:i" }}):</span> <input class="share" readonly value="{{ request.scheme }}://{{ request.get_host }}{% url 'shared_cart' s.token %}" aria-label="Ссылка на корзину"> <button type="button" class="secondary copy">Копировать</button></p>
   {% endfor %}
   {% if share_links %}<form method="post" action="{% url 'share_revoke' enrollment.pk %}">{% csrf_token %}<button class="secondary">Отозвать ссылку</button></form>{% endif %}
 </section>
+</div>
 {% endblock %}

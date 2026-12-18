@@ -7,17 +7,19 @@
   {{ form.as_p }}
   <button type="submit">Найти</button>
 </form>
-<div id="results">
+<div id="results" class="cards cards--2">
 {% for g in groups %}
-  <article class="card">
+  <article class="card group-card">
     <h2><a href="{% url 'group_detail' g.pk %}">{{ g.title }}</a></h2>
-    <p>{{ g.district }}, {{ g.address }}</p>
-    <p>{{ g.get_weekday_display }}, {{ g.date|date:"d.m.Y" }}, {{ g.time|time:"H:i" }}</p>
-    <p>Возраст: {{ g.age_min }}–{{ g.age_max }} лет. {% if g.is_free %}Бесплатно.{% else %}{{ g.cost|rub }} руб.{% endif %}{% if g.benefits %} Льготы: {{ g.benefits }}.{% endif %}</p>
-    <p>Свободных мест: <strong>{{ g.seats_free }}</strong></p>
+    <ul class="meta">
+      <li class="meta__place">{{ g.district }}, {{ g.address }}</li>
+      <li class="meta__time">{{ g.get_weekday_display }}, {{ g.date|date:"d.m.Y" }}, {{ g.time|time:"H:i" }}</li>
+      <li class="meta__age">Возраст: {{ g.age_min }}–{{ g.age_max }} лет. {% if g.is_free %}Бесплатно.{% else %}{{ g.cost|rub }} руб.{% endif %}{% if g.benefits %} Льготы: {{ g.benefits }}.{% endif %}</li>
+    </ul>
+    <p class="seats{% if not g.seats_free %} seats--none{% endif %}">Свободных мест: <strong>{{ g.seats_free }}</strong></p>
   </article>
 {% empty %}
-  <p>Занятий не найдено.</p>
+  <p class="empty">Занятий не найдено.</p>
 {% endfor %}
 </div>
 {% endblock %}

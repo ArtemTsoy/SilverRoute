@@ -1,9 +1,3 @@
-"""Сборка архива поставки SilverRoute_1.0.zip (ТЗ, пп. 4.6, 4.7).
-
-В архив входят код, миграции, шаблон настроек, тестовый каталог, инструкции и
-MANIFEST.txt с перечнем файлов, номером версии и датой сборки. Файл .env с
-паролями, виртуальное окружение и резервные копии в архив не включаются.
-"""
 import hashlib
 import zipfile
 from datetime import datetime
@@ -13,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 VERSION = "1.0"
 NAME = f"SilverRoute_{VERSION}"
 INCLUDE = ["manage.py", "requirements.txt", "README.md", ".env.example", ".gitignore", "start.command", "start.bat",
-           "silverroute", "core", "templates", "static", "data", "scripts"]
+           "silverroute", "core", "templates", "static", "data", "scripts", "sql"]
 SKIP_PARTS = {"__pycache__", ".venv", "backups", "dist", "staticfiles"}
 
 

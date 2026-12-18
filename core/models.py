@@ -1,7 +1,3 @@
-"""Модели данных веб-сервиса «Серебряный Маршрут».
-
-Состав сущностей соответствует ТЗ ЛР09.08.001, разделы 4.1, 4.2 и приложение А.
-"""
 import secrets
 from decimal import Decimal
 
@@ -22,7 +18,6 @@ WEEKDAYS = [
 
 
 class Category(models.Model):
-    """Категория вещей к занятию (палки, обувь, перчатки, термос…)."""
 
     code = models.SlugField("код", unique=True)
     name = models.CharField("название", max_length=100)
@@ -37,7 +32,6 @@ class Category(models.Model):
 
 
 class Restriction(models.Model):
-    """Ограничение подбора, которое участник указывает в профиле."""
 
     code = models.SlugField("код", unique=True)
     name = models.CharField("название", max_length=150)
@@ -51,7 +45,6 @@ class Restriction(models.Model):
 
 
 class Participant(models.Model):
-    """Профиль участника: идентификатор, возраст и необязательные параметры подбора."""
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="participant")
     age = models.PositiveSmallIntegerField(
@@ -87,7 +80,6 @@ class Participant(models.Model):
 
 
 class Group(models.Model):
-    """Группа занятий в центре досуга."""
 
     VENUES = [("park", "Парк"), ("pool", "Бассейн"), ("hall", "Зал")]
 
@@ -131,7 +123,6 @@ class Group(models.Model):
 
 
 class GroupItem(models.Model):
-    """Шаблон списка: обязательные и дополнительные вещи, заданные сотрудником."""
 
     group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name="items", verbose_name="группа")
     category = models.ForeignKey(Category, on_delete=models.PROTECT, verbose_name="категория")
@@ -149,10 +140,6 @@ class GroupItem(models.Model):
 
 
 class Rule(models.Model):
-    """Правило подбора из таблицы условий (приложение А).
-
-    Каждое правило содержит условие, действие и пояснение для участника.
-    """
 
     CONDITIONS = [
         ("age_out_of_range", "Возраст вне диапазона группы"),
@@ -188,7 +175,6 @@ class Rule(models.Model):
 
 
 class Seller(models.Model):
-    """Продавец товаров."""
 
     code = models.SlugField("код", unique=True)
     name = models.CharField("название", max_length=150)
@@ -210,7 +196,6 @@ class Seller(models.Model):
 
 
 class Product(models.Model):
-    """Предложение продавца на витрине."""
 
     code = models.PositiveIntegerField("код товара", unique=True)
     seller = models.ForeignKey(Seller, on_delete=models.CASCADE, related_name="products", verbose_name="продавец")
@@ -227,7 +212,6 @@ class Product(models.Model):
     discount_confirmed = models.BooleanField("скидка подтверждена", default=False)
     updated_at = models.DateTimeField("время обновления предложения")
     url = models.URLField("карточка товара", blank=True)
-    # Признаки для правил подбора (null — значение неизвестно)
     height_min = models.PositiveSmallIntegerField("рост от, см", null=True, blank=True)
     height_max = models.PositiveSmallIntegerField("рост до, см", null=True, blank=True)
     shock_absorbing = models.BooleanField("амортизация", null=True, blank=True)
@@ -247,7 +231,6 @@ class Product(models.Model):
         ]
 
     def effective_price(self, age=None):
-        """Цена с учётом подтверждённой льготной скидки (приложение А, п. А.1)."""
         if (
             self.discount_confirmed and self.discount_percent
             and (self.discount_min_age is None or (age is not None and age >= self.discount_min_age))
@@ -257,7 +240,6 @@ class Product(models.Model):
 
     @property
     def price_stale(self):
-        """Цена помечается устаревшей, если продавец недоступен (ТЗ, п. 4.2)."""
         return not self.seller.available
 
     def __str__(self):
@@ -265,7 +247,6 @@ class Product(models.Model):
 
 
 class Enrollment(models.Model):
-    """Запись участника в группу."""
 
     ACTIVE, CANCELLED = "active", "cancelled"
     STATUSES = [(ACTIVE, "Активна"), (CANCELLED, "Отменена")]
@@ -290,7 +271,6 @@ class Enrollment(models.Model):
 
 
 class ItemMark(models.Model):
-    """Отметки участника в списке: «Уже есть» и выбранные дополнительные вещи."""
 
     enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE, related_name="marks")
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
@@ -306,7 +286,6 @@ def _token():
 
 
 class ShareLink(models.Model):
-    """Ссылка «Поделиться корзиной» — только товары и сумма, без данных профиля."""
 
     token = models.CharField(max_length=64, unique=True, default=_token)
     enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE, related_name="share_links")
@@ -319,7 +298,6 @@ class ShareLink(models.Model):
 
 
 class Order(models.Model):
-    """Заказ у одного продавца (для разных продавцов — отдельные заказы)."""
 
     CREATED, PAID, CANCELLED = "created", "paid", "cancelled"
     STATUSES = [(CREATED, "Создан"), (PAID, "Оплачен"), (CANCELLED, "Отменён")]

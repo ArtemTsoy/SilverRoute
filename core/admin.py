@@ -1,4 +1,3 @@
-"""Рабочее место сотрудника: расписание, каталог и правила подбора (ТЗ, п. 3.2)."""
 from django.contrib import admin
 
 from core.models import (Category, Enrollment, Group, GroupItem, Order, Participant, Product,
@@ -38,7 +37,6 @@ class SellerAdmin(admin.ModelAdmin):
 
 @admin.register(Participant)
 class ParticipantAdmin(admin.ModelAdmin):
-    """Ограничения участника сотрудник не изменяет — это делает только владелец профиля."""
     list_display = ["participant_id", "user", "age"]
     readonly_fields = ["restrictions", "height_cm", "shoe_size", "budget"]
 

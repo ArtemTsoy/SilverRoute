@@ -1,6 +1,4 @@
 @echo off
-rem Запуск SilverRoute в Windows двойным щелчком.
-rem Нужны Python 3.12 и запущенный PostgreSQL (см. README.md).
 chcp 65001 >nul
 cd /d "%~dp0"
 set FIRST=

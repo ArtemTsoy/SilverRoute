@@ -1,4 +1,3 @@
-"""Корзина: отметки, заказы у продавцов, ссылка «Поделиться корзиной»."""
 from collections import OrderedDict
 from datetime import timedelta
 
@@ -21,10 +20,6 @@ def set_mark(enrollment, category, owned=None, wanted=None):
 
 
 def create_orders(enrollment):
-    """«Купить через СБП»: для разных продавцов формируются отдельные заказы.
-
-    Запись на занятие от оплаты не зависит: заказы её не меняют.
-    """
     result = build_list(enrollment)
     by_seller = OrderedDict()
     for line in result.cart_lines:
@@ -52,7 +47,6 @@ def revoke_share_links(enrollment):
 
 
 def shared_cart(token):
-    """Состав корзины по ссылке: только товары и сумма. None — доступ закрыт."""
     link = ShareLink.objects.select_related("enrollment").filter(token=token).first()
     if link is None or not link.is_valid(timezone.now()):
         return None

@@ -2,9 +2,13 @@
 {% block title %}Профиль{% endblock %}
 {% block content %}
 <h1>Профиль участника</h1>
-<p>Идентификатор участника: <strong>{{ participant.participant_id }}</strong></p>
-<form method="post" novalidate>{% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Сохранить</button>
-</form>
+<div class="col-form">
+<p class="note">Идентификатор участника: <strong>{{ participant.participant_id }}</strong></p>
+<div class="form-card">
+  <form method="post" novalidate>{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+  </form>
+</div>
+</div>
 {% endblock %}

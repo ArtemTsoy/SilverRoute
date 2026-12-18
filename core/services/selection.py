@@ -1,8 +1,3 @@
-"""Подбор вещей к занятию по правилам приложения А.
-
-Подбор детерминирован: без нейросетей, обучения моделей и внешних сервисов
-(ТЗ, п. 4.8). При одинаковых исходных данных и версии каталога результат совпадает.
-"""
 from dataclasses import dataclass, field
 from decimal import Decimal
 
@@ -13,7 +8,6 @@ SEASONS = {12: "зима", 1: "зима", 2: "зима", 3: "весна", 4: "в
 
 
 def season_for(date):
-    """Сезон определяется по дате занятия."""
     return SEASONS[date.month]
 
 
@@ -22,7 +16,7 @@ class Need:
     category: Category
     required: bool
     explanations: list = field(default_factory=list)
-    filters: dict = field(default_factory=dict)  # признак товара -> требуемое значение
+    filters: dict = field(default_factory=dict)
     insole: str = ""
 
 
@@ -39,7 +33,6 @@ class Line:
 
     @property
     def in_cart(self):
-        """Вещь попадает в корзину, если её нет у участника и найден товар."""
         if self.owned or self.product is None:
             return False
         return self.required or self.wanted
@@ -67,7 +60,6 @@ class Result:
 
     @property
     def budget_diff(self):
-        """Остаток (>0) или превышение (<0) бюджета по обязательным покупкам."""
         if self.budget is None:
             return None
         return self.budget - self.required_total
@@ -78,7 +70,6 @@ class Result:
 
     @property
     def budget_over(self):
-        """Превышение бюджета обязательными покупками (0 — бюджет не превышен)."""
         diff = self.budget_diff
         return -diff if diff is not None and diff < 0 else Decimal("0")
 
@@ -127,14 +118,12 @@ def _add_need(needs, categories, code, required, explanation, filters=None, inso
 
 
 def build_list(enrollment):
-    """Формирует список вещей и корзину для записи участника."""
     participant = enrollment.participant
     group = enrollment.group
     categories = {c.code: c for c in Category.objects.all()}
     needs = {}
     warnings = []
 
-    # 1. Шаблон списка, заданный сотрудником для занятия
     for item in GroupItem.objects.filter(group=group).select_related("category"):
         _add_need(needs, categories, item.category.code, item.required,
                   item.note or "Указано в шаблоне занятия", insole=item.insole)
@@ -142,7 +131,6 @@ def build_list(enrollment):
     rules = list(Rule.objects.filter(active=True))
     holding = [r for r in rules if _condition_holds(r, participant, group)]
 
-    # 2. Правила, добавляющие вещи и предупреждения
     for rule in holding:
         a = rule.action_params
         if rule.action == "suggest_other_group":
@@ -160,7 +148,6 @@ def build_list(enrollment):
                 _add_need(needs, categories, code, False, rule.explanation,
                           filters=a.get("filters", {}).get(code))
 
-    # 3. Правила, отбирающие модели
     height_rule = None
     for rule in holding:
         a = rule.action_params
@@ -182,7 +169,6 @@ def build_list(enrollment):
                 need.filters["insole"] = need.insole
             need.explanations.append(rule.explanation.format(size=participant.shoe_size, insole=need.insole or "любая"))
 
-    # Рост не указан, а палки нужны — подбор палок откладывается
     deferred = set()
     height_rules = [r for r in rules if r.action == "filter_height"]
     for r in height_rules:
@@ -227,18 +213,12 @@ def build_list(enrollment):
 
 
 def choose_product(need, age):
-    """Порядок выбора (приложение А, п. А.1).
-
-    Сначала исключаются неподходящие и отсутствующие в продаже товары, затем
-    выбирается самая низкая цена с учётом подтверждённой скидки, при равенстве
-    цен — меньший код товара.
-    """
     qs = Product.objects.filter(category=need.category, in_stock=True).select_related("seller")
     f = need.filters
     if "height" in f:
         qs = qs.filter(height_min__lte=f["height"], height_max__gte=f["height"])
     if f.get("shock_absorbing"):
-        qs = qs.filter(shock_absorbing=True)  # без амортизации и неизвестные исключаются
+        qs = qs.filter(shock_absorbing=True)
     if "shoe_size" in f:
         qs = qs.filter(shoe_size=f["shoe_size"])
     if f.get("non_slip"):

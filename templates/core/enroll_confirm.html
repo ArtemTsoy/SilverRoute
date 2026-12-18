@@ -2,15 +2,17 @@
 {% block title %}Подтверждение записи{% endblock %}
 {% block content %}
 <h1>Подтвердите запись</h1>
-<p><strong>{{ group.title }}</strong> — {{ group.get_weekday_display }}, {{ group.date|date:"d.m.Y" }}, {{ group.time|time:"H:i" }}, {{ group.address }}.</p>
-{% if not age_ok %}
-  <div class="warn" role="alert">
-    <p>Возрастное условие группы: {{ group.age_min }}–{{ group.age_max }} лет. Выберите другую группу.</p>
-    {% for o in others %}<p><a href="{% url 'group_detail' o.pk %}">{{ o.title }}</a></p>{% endfor %}
-  </div>
-{% endif %}
-<form method="post">{% csrf_token %}
-  <button type="submit">Подтвердить запись</button>
-  <a class="button secondary" href="{% url 'group_detail' group.pk %}">Назад</a>
-</form>
+<div class="card">
+  <p><strong>{{ group.title }}</strong> — {{ group.get_weekday_display }}, {{ group.date|date:"d.m.Y" }}, {{ group.time|time:"H:i" }}, {{ group.address }}.</p>
+  {% if not age_ok %}
+    <div class="warn" role="alert">
+      <p>Возрастное условие группы: {{ group.age_min }}–{{ group.age_max }} лет. Выберите другую группу.</p>
+      {% for o in others %}<p><a href="{% url 'group_detail' o.pk %}">{{ o.title }}</a></p>{% endfor %}
+    </div>
+  {% endif %}
+  <form method="post" class="actions">{% csrf_token %}
+    <button type="submit">Подтвердить запись</button>
+    <a class="button secondary" href="{% url 'group_detail' group.pk %}">Назад</a>
+  </form>
+</div>
 {% endblock %}

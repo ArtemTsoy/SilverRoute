@@ -1,4 +1,3 @@
-"""Представления веб-сервиса «Серебряный Маршрут»."""
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import login
@@ -17,10 +16,7 @@ from core.services.importer import ImportError_, import_csv
 from core.services.selection import build_list
 
 
-# ---------- Каталог занятий ----------
-
 def filter_groups(params):
-    """Поиск по названию и отбор по району, дню недели и стоимости (ТЗ, п. 4.1)."""
     districts = Group.objects.order_by("district").values_list("district", flat=True).distinct()
     form = CatalogFilterForm(params or None, districts=districts)
     groups = Group.objects.all()
@@ -60,7 +56,6 @@ def _participant(request):
 
 @login_required
 def enroll_confirm(request, pk):
-    """«Записаться» → подтверждение записи."""
     group = get_object_or_404(Group, pk=pk)
     participant = _participant(request)
     if participant is None:
@@ -98,11 +93,8 @@ def enrollment_cancel(request, pk):
     return redirect("my_enrollments")
 
 
-# ---------- Профиль ----------
-
 @login_required
 def profile(request):
-    """Изменять параметры и ограничения может только владелец профиля."""
     participant = _participant(request)
     if participant is None:
         messages.info(request, "Профиль участника есть только у участников. Учётная запись сотрудника его не имеет.")
@@ -124,8 +116,6 @@ def register(request):
         return redirect("profile")
     return render(request, "registration/register.html", {"form": form})
 
-
-# ---------- Список вещей и корзина ----------
 
 def _own_enrollment(request, pk):
     return get_object_or_404(Enrollment.objects.select_related("group", "participant"),
@@ -197,8 +187,6 @@ def shared_cart(request, token):
     return render(request, "core/shared_cart.html", data)
 
 
-# ---------- Тестовая страница продавца (оплата без списания средств) ----------
-
 def test_seller_checkout(request, order_id):
     order = get_object_or_404(Order.objects.select_related("seller"), pk=order_id)
     if request.method == "POST":
@@ -210,8 +198,6 @@ def test_seller_checkout(request, order_id):
     return render(request, "core/test_seller.html", {"order": order})
 
 
-# ---------- Витрина ----------
-
 def showcase(request):
     products = Product.objects.select_related("seller", "category").filter(in_stock=True)
     category = request.GET.get("category")
@@ -221,8 +207,6 @@ def showcase(request):
     return render(request, "core/showcase.html",
                   {"page": page, "categories": Category.objects.all(), "category": category})
 
-
-# ---------- Сотрудник: импорт каталога ----------
 
 @staff_member_required
 def catalog_import(request):
@@ -237,8 +221,6 @@ def catalog_import(request):
             return redirect("catalog_import")
     return render(request, "core/catalog_import.html", {"form": form})
 
-
-# ---------- JSON API ----------
 
 def api_groups(request):
     _, groups = filter_groups(request.GET)
